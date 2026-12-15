@@ -130,7 +130,7 @@ class RunStore:
             from sqlalchemy import event
 
             @event.listens_for(self.engine, "connect")
-            def _fk_on(dbapi_connection, _record):  # noqa: ANN001
+            def _fk_on(dbapi_connection, _record):
                 dbapi_connection.execute("PRAGMA foreign_keys = ON")
 
         metadata.create_all(self.engine)
@@ -193,7 +193,7 @@ class RunStore:
             seed=results[0].seed if results else 7,
         )
 
-    def _insert_runs(self, conn, experiment_id: str, results: list[RunResult]) -> None:  # noqa: ANN001
+    def _insert_runs(self, conn, experiment_id: str, results: list[RunResult]) -> None:
         run_ids = [r.run_id for r in results]
         if run_ids:
             conn.execute(delete(events_table).where(events_table.c.run_id.in_(run_ids)))

@@ -13,9 +13,10 @@ import os
 import threading
 import time
 from collections import deque
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Any, Callable, Protocol
+from typing import Any, Protocol
 
 import httpx
 
@@ -233,7 +234,7 @@ class ScriptedClient:
         self._responses = list(responses)
         self.calls: list[list[dict[str, Any]]] = []
 
-    def complete(self, messages, tools, *, seed=None) -> LLMResponse:  # noqa: ANN001 - protocol
+    def complete(self, messages, tools, *, seed=None) -> LLMResponse:
         self.calls.append(json.loads(json.dumps(messages)))
         if not self._responses:
             return LLMResponse(content="Done.", tool_calls=[], raw_message={"role": "assistant", "content": "Done."})

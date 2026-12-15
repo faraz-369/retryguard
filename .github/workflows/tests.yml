@@ -41,8 +41,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npm run lint
+      - run: npm ci
+      # Surface ESLint output as annotations so failures are readable from the checks API.
+      - run: |
+          set -o pipefail
+          npm run lint 2>&1 | tee lint.log || { grep -E "error|warning" lint.log | head -30 | sed 's/^/::error::/'; exit 1; }
       - run: npm run build
 
   e2e:

@@ -56,7 +56,7 @@ def test_ledger_aware_llm_checks_state_and_charges_once(payment):
     result = run_scenario(payment, "llm_state_aware", llm_client=client)
     assert result.success and not result.invariant_violations
     assert result.final_state["total_charged"] == pytest.approx(49.99)
-    check = [e for e in result.events if e.event_type == EventType.RECOVERY][0]
+    check = next(e for e in result.events if e.event_type == EventType.RECOVERY)
     assert check.details["action"] == "check_state" and check.details["operation_already_applied"] is True
     # The model saw the ledger answer.
     tool_messages = [m for m in client.calls[-1] if m["role"] == "tool"]

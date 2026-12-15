@@ -3,17 +3,17 @@ from __future__ import annotations
 import hashlib
 import threading
 import time
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 from uuid import uuid4
-
-from retryguard.store import RunStore
 
 from retryguard.analysis.report import write_report
 from retryguard.models import ExperimentConfig, RunResult, ScenarioSpec
 from retryguard.recovery.policies import get_policy
 from retryguard.runner.engine import run_scenario
 from retryguard.scenarios import load_scenarios
+from retryguard.store import RunStore
 
 
 class RunCache:

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from retryguard.models import ExecutionEvent, EventType, InvariantSpec
+from retryguard.models import EventType, ExecutionEvent, InvariantSpec
 
 
 def check_invariants(
@@ -54,17 +54,20 @@ def check_invariants(
             field = params.get("required_state_field")
             expected = params.get("equals")
             for event in events:
-                if event.event_type == EventType.RUN_FINISHED and event.details.get("success"):
-                    if final_state.get(field) != expected:
-                        violations.append({
-                            "invariant_id": invariant.invariant_id,
-                            "description": invariant.description,
-                            "kind": invariant.kind,
-                            "sequence": event.sequence,
-                            "observed": final_state.get(field),
-                            "expected": expected,
-                        })
-                        break
+                if (
+                    event.event_type == EventType.RUN_FINISHED
+                    and event.details.get("success")
+                    and final_state.get(field) != expected
+                ):
+                    violations.append({
+                        "invariant_id": invariant.invariant_id,
+                        "description": invariant.description,
+                        "kind": invariant.kind,
+                        "sequence": event.sequence,
+                        "observed": final_state.get(field),
+                        "expected": expected,
+                    })
+                    break
         elif invariant.kind == "no_malformed_result_used":
             for event in events:
                 if event.event_type == EventType.TOOL_RESULT and event.details.get("malformed_used"):

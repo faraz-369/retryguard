@@ -21,8 +21,8 @@ class FaultInjector:
     happen after the tool runs are applied in ``after_call``.
     """
 
-    SUPPORTED = {"timeout", "timeout_after_commit", "exception", "malformed", "repeat_response"}
-    PRE_EXECUTION = {"timeout", "exception"}
+    SUPPORTED = frozenset({"timeout", "timeout_after_commit", "exception", "malformed", "repeat_response"})
+    PRE_EXECUTION = frozenset({"timeout", "exception"})
 
     def __init__(self, spec: FaultSpec | None, seed: int = 7):
         self.spec = spec

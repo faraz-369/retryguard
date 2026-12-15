@@ -186,7 +186,7 @@ class _Run:
             self.tool_calls += 1
             self.emit(EventType.TOOL_CALL, step=step, name=tool_name, details={"args": args, "attempt": attempt})
 
-            result, failure = execute_and_record(
+            _result, failure = execute_and_record(
                 self.recorder, self.state, self.injector, step=step, tool_name=tool_name, args=args, attempt=attempt
             )
             if failure is None:

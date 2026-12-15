@@ -171,8 +171,8 @@ class _LLMRun:
         try:
             args = json.loads(raw_arguments or "{}")
             if not isinstance(args, dict):
-                raise ValueError("arguments must be an object")
-        except ValueError:
+                raise TypeError("arguments must be an object")
+        except (ValueError, TypeError):
             self.emit(EventType.TOOL_ERROR, step=turn, name=name, details={
                 "error": "Model sent invalid JSON arguments", "kind": "invalid_arguments",
                 "raw_arguments": raw_arguments[:500],
