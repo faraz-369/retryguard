@@ -1,0 +1,16 @@
+{
+  "experiment_id": "retryguard-baseline-v1",
+  "scenario_ids": [
+    "order_malformed_response",
+    "notification_timeout",
+    "malformed_transform"
+  ],
+  "policies": [
+    "none",
+    "retry",
+    "state_aware"
+  ],
+  "trials": 5,
+  "seed": 7,
+  "output_dir": "results"
+}

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: retryguard-api
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: python -m pip install --upgrade pip && python -m pip install .
+    startCommand: uvicorn retryguard.api.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: RETRYGUARD_API_KEY
+        generateValue: true
+      - key: RETRYGUARD_SCENARIOS_DIR
+        value: /opt/render/project/src/scenarios
+      - key: RETRYGUARD_RESULTS_DIR
+        value: /tmp/retryguard-results
+      # Real LLM agent mode. Paste a free key from https://console.groq.com/keys
+      # in the Render dashboard; sync: false keeps it out of this file.
+      - key: GROQ_API_KEY
+        sync: false
+      # Persistent experiment history: paste a free Neon Postgres connection string.
+      - key: DATABASE_URL
+        sync: false
+      - key: RETRYGUARD_LLM_RPM
+        value: "10"
+      - key: RETRYGUARD_LLM_DAILY_REQUESTS
+        value: "90"

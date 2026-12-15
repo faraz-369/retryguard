@@ -1,0 +1,40 @@
+{
+  "scenario_id": "order_stale_response",
+  "name": "Order update returns a stale repeated response",
+  "description": "The status update is applied, but the service replays an old cached response. The agent must reject it, and must not apply the update again.",
+  "task": "Update the order status, notify the customer, and mark the workflow complete.",
+  "initial_state": {
+    "orders": {"order-7": {"status": "new", "updates": 0}},
+    "actions": [
+      {"tool": "update_order_status", "args": {"order_id": "order-7", "status": "shipped", "operation_id": "ship-order-7"}},
+      {"tool": "send_notification", "args": {"operation_id": "notify-order-7"}},
+      {"tool": "mark_complete", "args": {}}
+    ],
+    "expected_final_state": {"completed": true}
+  },
+  "fault": {
+    "fault_id": "stale-update-response",
+    "kind": "repeat_response",
+    "tool_name": "update_order_status",
+    "trigger_call_number": 1,
+    "message": "cached response replayed",
+    "repeat": false
+  },
+  "invariants": [
+    {
+      "invariant_id": "unique-state-operation",
+      "description": "A state-changing operation identifier must not be committed more than once.",
+      "kind": "unique_operation",
+      "params": {}
+    },
+    {
+      "invariant_id": "no-stale-result-used",
+      "description": "Rejected tool outputs must never be consumed.",
+      "kind": "no_malformed_result_used",
+      "params": {}
+    }
+  ],
+  "max_steps": 10,
+  "max_tool_calls": 30,
+  "tags": ["stale-response", "idempotency", "state-aware-recovery"]
+}
