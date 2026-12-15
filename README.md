@@ -4,7 +4,7 @@
 
 RetryGuard injects real-world failures into multi-step agent workflows (a payment that times out *after* it was captured, a malformed or stale tool response) and measures what each recovery strategy does about it: a rule-based policy or a real LLM. It records every tool call and state change, checks explicit invariants such as "charge the customer once", and points to the exact event where a guarantee broke.
 
-**Live demo:** https://retryguard-web.vercel.app/ (the free API sleeps when idle; the first load can take up to a minute)
+**Live API:** https://retryguard.onrender.com/docs (interactive OpenAPI docs; the free instance sleeps when idle, so the first request can take up to a minute)
 
 ![Dashboard: metrics, how it works, experiment studio and policy comparison](docs/images/dashboard.png)
 

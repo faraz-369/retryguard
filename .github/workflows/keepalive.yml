@@ -3,7 +3,7 @@ name: keep-api-warm
 # Free Render web services sleep after ~15 minutes without traffic, and the first
 # request then takes up to a minute. This pings /health so the live demo stays fast.
 # Set the repository variable API_HEALTH_URL (Settings → Secrets and variables →
-# Actions → Variables), e.g. https://retryguard-api.onrender.com/health.
+# Actions → Variables), e.g. https://retryguard.onrender.com/health.
 # Note: GitHub pauses scheduled workflows after 60 days without repository activity,
 # and scheduled runs can be delayed. cron-job.org or UptimeRobot are free alternatives.
 

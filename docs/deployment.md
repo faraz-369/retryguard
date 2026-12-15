@@ -21,7 +21,7 @@ This guide deploys the current RetryGuard **simulator MVP**. It is not a claim t
    - `RETRYGUARD_RESULTS_DIR=/tmp/retryguard-results`
    - `GROQ_API_KEY` (optional): a free key from https://console.groq.com/keys enables the real LLM policies.
    - `DATABASE_URL` (optional, recommended): keeps experiment history across redeploys. See below.
-6. Wait for deployment to complete. Copy the service URL, such as `https://retryguard-api.onrender.com`.
+6. Wait for deployment to complete. Copy the service URL, such as `https://retryguard.onrender.com`.
 7. Open `<API_URL>/health`. It should return JSON with `"status":"ok"`.
 
 The API intentionally returns `503` for protected endpoints if `APP_ENV=production` but `RETRYGUARD_API_KEY` is missing. A `401` from `/scenarios` without the key is expected after the key is configured.
