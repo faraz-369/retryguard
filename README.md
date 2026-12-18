@@ -1,4 +1,4 @@
-# RetryGuard...
+# RetryGuard
 
 **Reproduce the failure. Find the broken invariant. Prove the recovery.**
 
