@@ -1,6 +1,6 @@
 # RetryGuard
 
-**First Watch the video how RetryGuard Work👇**
+**First Watch the video how RetryGuard Work**
 https://youtu.be/ae_u0cYyNzc
 
 **Reproduce the failure. Find the broken invariant. Prove the recovery.**
