@@ -1,5 +1,8 @@
 # RetryGuard
 
+**First Watch the video how RetryGuard Work👇🏿**
+https://youtu.be/ae_u0cYyNzc
+
 **Reproduce the failure. Find the broken invariant. Prove the recovery.**
 
 RetryGuard injects real-world failures into multi-step agent workflows (a payment that times out *after* it was captured, a malformed or stale tool response) and measures what each recovery strategy does about it: a rule-based policy or a real LLM. It records every tool call and state change, checks explicit invariants such as "charge the customer once", and points to the exact event where a guarantee broke.
